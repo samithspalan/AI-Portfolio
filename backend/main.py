@@ -5,6 +5,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, status
+from fastapi.responses import FileResponse
 from fastapi.middleware.cors import CORSMiddleware
 from groq import Groq
 from pydantic import BaseModel
@@ -205,6 +206,13 @@ def home():
         "message": "Ye home page hai",
         "resume_status": status_msg
     }
+
+@app.get("/resume")
+def get_resume():
+    resume_path = Path("my_resume.pdf")
+    if not resume_path.exists():
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Resume PDF file not found.")
+    return FileResponse(resume_path, media_type="application/pdf", filename="my_resume.pdf")
 
 @app.post("/chat")
 def chat(request: ChatRequest):

@@ -76,8 +76,8 @@ def generate_resume_pdf(output_path):
     story = []
 
     # Header
-    story.append(Paragraph("John Doe", title_style))
-    story.append(Paragraph("Email: john.doe@example.com | Phone: +1 (123) 456-7890 | GitHub: github.com/johndoe | LinkedIn: linkedin.com/in/johndoe", subtitle_style))
+    story.append(Paragraph("Samith S Palan", title_style))
+    story.append(Paragraph("Email: samith.palan@example.com | Phone: +1 (123) 456-7890 | GitHub: github.com/samithspalan | LinkedIn: linkedin.com/in/samithspalan", subtitle_style))
     story.append(Spacer(1, 10))
 
     # Summary

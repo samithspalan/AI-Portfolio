@@ -1,8 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { 
   FileText, 
-  Github, 
-  Linkedin, 
   Send, 
   Bot, 
   User, 
@@ -13,24 +11,76 @@ import {
   Cpu, 
   Layers,
   ArrowRight,
-  RefreshCw
+  RefreshCw,
+  Moon,
+  Sun,
+  Trash2,
+  Briefcase,
+  GraduationCap,
+  Award,
+  Mail
 } from 'lucide-react';
+
+const Github = ({ size = 16, className = "" }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+    <path d="M9 18c-4.51 2-5-2-7-2" />
+  </svg>
+);
+
+const Linkedin = ({ size = 16, className = "" }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+    <rect width="4" height="12" x="2" y="9" />
+    <circle cx="4" cy="4" r="2" />
+  </svg>
+);
 
 function App() {
   const [messages, setMessages] = useState([
     {
       id: 'init',
       sender: 'ai',
-      text: "Hello! I am John Doe's AI Resume Assistant. I've parsed John's resume and can answer any questions you have about his professional experience, technical skills, education, or projects. Ask me anything!"
+      text: "Hello! I am Samith S Palan's AI Resume Assistant. I've parsed Samith's resume and can answer any questions you have about his professional experience, technical skills, education, or projects. Ask me anything!"
     }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [statusMessage, setStatusMessage] = useState('');
+  const [theme, setTheme] = useState('light');
   
   const messagesEndRef = useRef(null);
 
-  // Auto scroll to the bottom of the chat window
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [theme]);
+
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -39,14 +89,13 @@ function App() {
     scrollToBottom();
   }, [messages, isLoading]);
 
-  // Preset questions for the pill buttons
   const presetQuestions = [
-    { label: 'About', query: 'Tell me about yourself and your professional journey.' },
-    { label: 'Skills', query: 'What are your core technical skills and expertise?' },
-    { label: 'Projects', query: 'Could you describe some of your key software engineering projects?' },
-    { label: 'Education', query: 'Where did you study, and what are your educational qualifications?' },
-    { label: 'Awards', query: 'What professional awards, certifications, or achievements do you have?' },
-    { label: 'Contact', query: 'How can someone reach out to you or contact you?' }
+    { label: 'About', query: 'Tell me about yourself and your professional journey.', colorClass: 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100 dark:bg-rose-950/30 dark:text-rose-300 dark:border-rose-900/40', icon: <User size={12} /> },
+    { label: 'Skills', query: 'What are your core technical skills and expertise?', colorClass: 'bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100 dark:bg-sky-950/30 dark:text-sky-300 dark:border-sky-900/40', icon: <Code2 size={12} /> },
+    { label: 'Projects', query: 'Could you describe some of your key software engineering projects?', colorClass: 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100 dark:bg-amber-950/30 dark:text-amber-300 dark:border-amber-900/40', icon: <Terminal size={12} /> },
+    { label: 'Education', query: 'Where did you study, and what are your educational qualifications?', colorClass: 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-950/30 dark:text-emerald-300 dark:border-emerald-900/40', icon: <GraduationCap size={12} /> },
+    { label: 'Awards', query: 'What professional awards, certifications, or achievements do you have?', colorClass: 'bg-orange-50 text-orange-700 border-orange-200 hover:bg-orange-100 dark:bg-orange-950/30 dark:text-orange-300 dark:border-orange-900/40', icon: <Award size={12} /> },
+    { label: 'Contact', query: 'How can someone reach out to you or contact you?', colorClass: 'bg-purple-50 text-purple-700 border-purple-200 hover:bg-purple-100 dark:bg-purple-950/30 dark:text-purple-300 dark:border-purple-900/40', icon: <Mail size={12} /> }
   ];
 
   const handleSendMessage = async (text) => {
@@ -110,223 +159,225 @@ function App() {
       {
         id: 'init',
         sender: 'ai',
-        text: "Hello! I am John Doe's AI Resume Assistant. I've parsed John's resume and can answer any questions you have about his professional experience, technical skills, education, or projects. Ask me anything!"
+        text: "Hello! I am Samith S Palan's AI Resume Assistant. I've parsed Samith's resume and can answer any questions you have about his professional experience, technical skills, education, or projects. Ask me anything!"
       }
     ]);
   };
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-[#090d16] text-slate-100">
-      
-      {/* Background Decorative Blobs */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div className="flex w-full h-full z-10">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#090d16] flex items-center justify-center p-0 lg:p-6 transition-colors duration-300">
+      <div className="w-full lg:max-w-6xl xl:max-w-7xl h-full lg:h-[calc(100vh-3rem)] bg-white dark:bg-[#0d1222] shadow-2xl lg:rounded-3xl border border-slate-200/60 dark:border-slate-800/80 flex flex-col lg:flex-row overflow-hidden transition-all duration-300">
         
-        {/* Left Sidebar (25% Width) */}
-        <aside className="w-1/4 min-w-[280px] max-w-[360px] h-full flex flex-col justify-between p-6 glass-panel border-r border-slate-800/80">
+        {/* Left Sidebar */}
+        <aside className="w-full lg:w-1/3 xl:w-1/4 shrink-0 flex flex-col justify-between p-6 border-b lg:border-b-0 lg:border-r border-slate-200/60 dark:border-slate-800/80 bg-white dark:bg-[#0f172a]/40 transition-colors duration-300">
           
           <div className="flex flex-col">
-            {/* Logo/Identity */}
-            <div className="flex items-center gap-2 mb-8">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-purple-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-purple-500/20">
-                <Sparkles size={16} className="text-white" />
-              </div>
-              <span className="font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-300">
-                PORTFOLIO.AI
-              </span>
+            {/* Header branding */}
+            <div className="text-center lg:text-left mb-6 lg:mb-8">
+              <h1 className="text-2xl font-bold tracking-tight text-slate-800 dark:text-slate-100">
+                AI Portfolio
+              </h1>
+              <p className="text-xs text-slate-400 dark:text-slate-500 font-medium tracking-wider uppercase mt-1">
+                Samith S Palan
+              </p>
             </div>
 
-            {/* Profile circular image */}
-            <div className="text-center mb-6">
-              <div className="relative inline-block">
+            {/* Profile Avatar & Info Card */}
+            <div className="flex flex-col items-center mb-6 lg:mb-8 text-center">
+              <div className="relative p-1 rounded-full bg-gradient-to-tr from-purple-500 via-pink-500 to-rose-400 shadow-xl shadow-purple-500/10">
                 <img 
                   src="/avatar.png" 
-                  alt="John Doe Profile" 
-                  className="w-32 h-32 rounded-full mx-auto border-2 border-purple-500/40 object-cover shadow-xl shadow-purple-500/10 hover:border-purple-400/80 transition-all duration-300"
+                  alt="Samith S Palan Profile" 
+                  className="w-28 h-28 lg:w-32 lg:h-32 rounded-full border-2 border-white dark:border-slate-900 object-cover"
                   onError={(e) => {
                     e.target.src = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop";
                   }}
                 />
-                <span className="absolute bottom-1 right-2 w-4 h-4 bg-emerald-500 border-2 border-[#090d16] rounded-full animate-pulse"></span>
               </div>
-              <h2 className="mt-4 text-xl font-bold text-slate-100 tracking-tight">John Doe</h2>
-              <p className="text-xs font-medium text-purple-400 tracking-wider uppercase mt-1">Senior Software Engineer</p>
-            </div>
-
-            {/* Tech Stack section */}
-            <div className="mb-6">
-              <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Core Tech Stack</h3>
-              <div className="flex flex-wrap gap-2">
-                <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs bg-slate-800/50 border border-slate-700/50 text-slate-300">
-                  <Code2 size={12} className="text-purple-400" /> React
-                </span>
-                <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs bg-slate-800/50 border border-slate-700/50 text-slate-300">
-                  <Cpu size={12} className="text-amber-400" /> Java
-                </span>
-                <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs bg-slate-800/50 border border-slate-700/50 text-slate-300">
-                  <Terminal size={12} className="text-emerald-400" /> Python
-                </span>
-                <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs bg-slate-800/50 border border-slate-700/50 text-slate-300">
-                  <Layers size={12} className="text-blue-400" /> FastAPI
-                </span>
-                <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs bg-slate-800/50 border border-slate-700/50 text-slate-300">
-                  <Database size={12} className="text-rose-400" /> MongoDB
-                </span>
-              </div>
-            </div>
-            
-            {/* Quick Profile Summary */}
-            <div className="p-3.5 rounded-lg bg-slate-900/40 border border-slate-800/50 text-xs text-slate-400 leading-relaxed">
-              Specializing in scalable backends, high-performance web systems, and responsive interfaces. Based in San Francisco, CA. Available for hybrid or remote opportunities.
+              <h2 className="mt-4 text-xl font-bold text-slate-800 dark:text-slate-100 tracking-tight">Samith S Palan</h2>
+              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">Software Engineer</p>
+              <p className="text-xs font-medium text-slate-400 dark:text-slate-500 mt-2 text-center max-w-[200px]">
+                React • Java • Python • FastAPI • MongoDB
+              </p>
             </div>
           </div>
 
-          {/* Social Icons section */}
-          <div className="mt-auto border-t border-slate-800/60 pt-4">
-            <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Links & Socials</h3>
-            <div className="flex gap-2 justify-between">
+          {/* Socials & Settings Panel */}
+          <div className="flex flex-col items-center gap-3 mt-4 lg:mt-0">
+            {/* Primary Social Buttons Row */}
+            <div className="flex justify-center gap-2">
               <a 
-                href="http://localhost:8000/" 
+                href="http://localhost:8000/resume" 
                 target="_blank" 
                 rel="noreferrer"
-                className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg bg-slate-800/50 hover:bg-slate-800 text-xs text-slate-300 hover:text-white border border-slate-700/50 hover:border-slate-600 transition-all"
-                title="View Parse Server Status"
+                className="w-12 h-12 rounded-2xl bg-red-500 hover:bg-red-655 text-white flex items-center justify-center shadow-lg shadow-red-500/20 transition-all hover:-translate-y-0.5 cursor-pointer"
+                title="Resume PDF"
               >
-                <FileText size={14} className="text-purple-400" />
-                <span>Resume PDF</span>
+                <FileText size={20} />
               </a>
               <a 
-                href="https://github.com" 
+                href="https://github.com/samithspalan" 
                 target="_blank" 
                 rel="noreferrer"
-                className="flex-none p-2 rounded-lg bg-slate-800/50 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/50 hover:border-slate-600 transition-all"
+                className="w-12 h-12 rounded-2xl bg-slate-900 hover:bg-black text-white flex items-center justify-center shadow-lg shadow-slate-900/10 transition-all hover:-translate-y-0.5 cursor-pointer"
                 title="GitHub"
               >
-                <Github size={16} />
+                <Github size={20} />
+              </a>
+              <a 
+                href="http://localhost:8000/resume" 
+                target="_blank" 
+                rel="noreferrer"
+                className="w-12 h-12 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white flex items-center justify-center shadow-lg shadow-amber-500/20 transition-all hover:-translate-y-0.5 cursor-pointer"
+                title="Resume Link"
+              >
+                <Briefcase size={20} />
               </a>
               <a 
                 href="https://linkedin.com" 
                 target="_blank" 
                 rel="noreferrer"
-                className="flex-none p-2 rounded-lg bg-slate-800/50 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/50 hover:border-slate-600 transition-all"
+                className="w-12 h-12 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white flex items-center justify-center shadow-lg shadow-sky-500/20 transition-all hover:-translate-y-0.5 cursor-pointer"
                 title="LinkedIn"
               >
-                <Linkedin size={16} />
+                <Linkedin size={20} />
               </a>
+            </div>
+
+            {/* Sub/Utility Actions Row */}
+            <div className="flex justify-center gap-2">
+              <button 
+                onClick={() => setTheme(t => t === 'light' ? 'dark' : 'light')} 
+                className="w-12 h-12 rounded-2xl bg-amber-100/80 hover:bg-amber-200/80 text-amber-800 dark:bg-amber-950/40 dark:hover:bg-amber-900/40 dark:text-amber-300 flex items-center justify-center transition-all hover:-translate-y-0.5 cursor-pointer" 
+                title="Toggle Theme"
+              >
+                {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
+              </button>
+              <button 
+                onClick={handleResetChat} 
+                className="w-12 h-12 rounded-2xl bg-rose-100/80 hover:bg-rose-200/80 text-rose-800 dark:bg-rose-950/40 dark:hover:bg-rose-900/40 dark:text-rose-300 flex items-center justify-center transition-all hover:-translate-y-0.5 cursor-pointer" 
+                title="Reset Chat"
+              >
+                <Trash2 size={20} />
+              </button>
             </div>
           </div>
 
         </aside>
 
-        {/* Main Content (75% Width) */}
-        <main className="flex-1 h-full flex flex-col justify-between bg-gradient-to-b from-[#090d16] to-[#0d1222]">
+        {/* Right Main Chat Frame */}
+        <main className="flex-1 flex flex-col justify-between h-full bg-white dark:bg-[#0d1222] overflow-hidden transition-colors duration-300">
           
-          {/* Main Top Header */}
-          <header className="p-6 border-b border-slate-850 bg-slate-900/20 backdrop-blur-md flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight text-slate-100 flex items-center gap-2">
-                Hello, I'm John Doe <span className="animate-bounce">👋</span>
-              </h1>
-              <p className="text-sm text-slate-400 mt-1">
-                Explore my portfolio, projects, and skills through my interactive AI assistant.
-              </p>
-            </div>
-            
-            <button 
-              onClick={handleResetChat}
-              className="p-2 rounded-lg bg-slate-800/50 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-700/50 hover:border-slate-600 transition-all flex items-center gap-1.5 text-xs font-medium cursor-pointer"
-              title="Reset Chat History"
-            >
-              <RefreshCw size={12} />
-              <span>Reset</span>
-            </button>
+          {/* Header Panel */}
+          <header className="p-6 border-b border-slate-100 dark:border-slate-800/80 bg-white/50 dark:bg-[#0d1222]/50 backdrop-blur-md">
+            <h1 className="text-2xl font-bold tracking-tight text-slate-800 dark:text-slate-100 flex items-center gap-2">
+              Hello <span className="animate-bounce">👋</span>
+            </h1>
+            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+              I'm Samith's AI Assistant. Ask me anything about my education, skills, projects, achievements or experience.
+            </p>
           </header>
 
-          {/* Quick-action Pill Buttons Row */}
-          <div className="px-6 py-4 bg-slate-900/10 border-b border-slate-850/30 overflow-x-auto whitespace-nowrap scrollbar-thin">
-            <div className="flex gap-2">
-              {presetQuestions.map((item, index) => {
-                // Assign consistent theme colors to make it vibrant and premium
-                const colors = [
-                  'hover:bg-purple-650 bg-purple-950/40 text-purple-300 border-purple-800/50',
-                  'hover:bg-amber-650 bg-amber-950/40 text-amber-300 border-amber-800/50',
-                  'hover:bg-emerald-650 bg-emerald-950/40 text-emerald-300 border-emerald-800/50',
-                  'hover:bg-blue-650 bg-blue-950/40 text-blue-300 border-blue-800/50',
-                  'hover:bg-rose-650 bg-rose-950/40 text-rose-300 border-rose-800/50',
-                  'hover:bg-teal-650 bg-teal-950/40 text-teal-300 border-teal-800/50'
-                ];
-                const colorClass = colors[index % colors.length];
-
-                return (
-                  <button
-                    key={item.label}
-                    onClick={() => handleSendMessage(item.query)}
-                    className={`px-4 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer shadow-sm hover:-translate-y-0.5 ${colorClass}`}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
+          {/* Quick-action Preset Pills Scroll View */}
+          <div className="px-6 py-4 bg-slate-50/50 dark:bg-slate-900/10 border-b border-slate-100 dark:border-slate-850/30 overflow-x-auto whitespace-nowrap scrollbar-thin">
+            <div className="flex gap-2 animate-none">
+              {presetQuestions.map((item) => (
+                <button
+                  key={item.label}
+                  onClick={() => handleSendMessage(item.query)}
+                  className={`px-4 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer shadow-sm hover:-translate-y-0.5 flex items-center gap-1.5 ${item.colorClass}`}
+                >
+                  {item.icon}
+                  {item.label}
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Chat Message Window Area */}
-          <div className="flex-1 overflow-y-auto p-6 space-y-4">
-            {messages.map((msg) => (
-              <div 
-                key={msg.id}
-                className={`flex gap-3.5 max-w-[85%] ${
-                  msg.sender === 'user' ? 'ml-auto flex-row-reverse' : 'mr-auto'
-                }`}
-              >
-                {/* Icon Avatar */}
-                <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border ${
-                  msg.sender === 'user' 
-                    ? 'bg-purple-600/35 border-purple-500/30 text-purple-300 shadow-lg shadow-purple-500/10' 
-                    : 'bg-slate-800/85 border-slate-750 text-purple-400'
-                }`}>
-                  {msg.sender === 'user' ? <User size={14} /> : <Bot size={14} />}
-                </div>
+          {/* Messages & Instruction List View */}
+          <div className="flex-1 overflow-y-auto p-6 space-y-5">
+            
+            {/* Display Bullet List helper if only the welcome message is present */}
+            {messages.length === 1 && (
+              <div className="p-5 rounded-2xl bg-slate-50/50 dark:bg-slate-900/20 border border-slate-100 dark:border-slate-800/40 max-w-md my-2">
+                <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">Ask me anything about:</h3>
+                <ul className="space-y-2 text-xs text-slate-500 dark:text-slate-400">
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+                    About Samith's background
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                    Skills & Technical Stack
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                    Projects & Architecture
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    Education & Degrees
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-orange-400"></span>
+                    Experience & Internships
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                    Achievements & Hackathons
+                  </li>
+                </ul>
+              </div>
+            )}
 
-                {/* Message Bubble */}
-                <div className={`p-4 rounded-2xl shadow-sm text-sm leading-relaxed ${
-                  msg.sender === 'user'
-                    ? 'bg-gradient-to-br from-purple-600 to-indigo-600 text-white rounded-tr-none border border-purple-500/20'
-                    : 'bg-slate-900/50 backdrop-blur-md border border-slate-800 text-slate-100 rounded-tl-none'
-                }`}>
-                  {/* Handle line breaks in response */}
-                  {msg.text.split('\n').map((line, i) => (
-                    <p key={i} className={i > 0 ? "mt-1.5" : ""}>
-                      {line.startsWith('- ') || line.startsWith('* ') || line.startsWith('&bull;') ? (
-                        <span className="pl-2 block">
-                          • {line.replace(/^(- |\* |&bull;)/, '')}
-                        </span>
-                      ) : line}
-                    </p>
-                  ))}
-                </div>
+            {/* Chat Messages */}
+            {messages.map((msg) => (
+              <div key={msg.id} className="w-full">
+                {msg.sender === 'user' ? (
+                  // User Message Style (Light blue bubble box)
+                  <div className="flex flex-col items-end max-w-[85%] ml-auto">
+                    <span className="text-[10px] font-semibold text-slate-400 dark:text-slate-500 mr-2 mb-1 uppercase tracking-wider">You</span>
+                    <div className="p-3.5 px-4 rounded-2xl rounded-tr-none bg-cyan-50 dark:bg-slate-800 border border-cyan-100/50 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-sm shadow-sm leading-relaxed">
+                      {msg.text}
+                    </div>
+                  </div>
+                ) : (
+                  // AI Message Style (Plain text with header label)
+                  <div className="flex flex-col items-start max-w-[85%] mr-auto">
+                    <span className="text-[10px] font-semibold text-purple-600 dark:text-purple-400 ml-1 mb-1.5 uppercase tracking-wider flex items-center gap-1.5">
+                      <Bot size={11} className="animate-pulse-slow" /> AI Assistant
+                    </span>
+                    <div className="text-slate-750 dark:text-slate-200 text-sm leading-relaxed pl-1 space-y-1">
+                      {msg.text.split('\n').map((line, i) => (
+                        <p key={i} className={i > 0 ? "mt-1.5" : ""}>
+                          {line.startsWith('- ') || line.startsWith('* ') || line.startsWith('&bull;') ? (
+                            <span className="pl-2 block">
+                              • {line.replace(/^(- |\* |&bull;)/, '')}
+                            </span>
+                          ) : line}
+                        </p>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             ))}
 
             {/* Loading Indicator */}
             {isLoading && (
-              <div className="flex gap-3.5 max-w-[85%] mr-auto">
-                <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-slate-800/85 border border-slate-750 text-purple-400 animate-pulse-slow">
-                  <Bot size={14} />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <div className="px-5 py-4 rounded-2xl rounded-tl-none bg-slate-900/30 border border-slate-800/60 shadow-sm flex items-center gap-3">
-                    <div className="flex gap-1.5">
-                      <div className="w-2.5 h-2.5 bg-purple-500 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
-                      <div className="w-2.5 h-2.5 bg-purple-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
-                      <div className="w-2.5 h-2.5 bg-indigo-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
-                    </div>
-                    {statusMessage && (
-                      <span className="text-xs text-slate-400 font-medium animate-pulse-slow">{statusMessage}</span>
-                    )}
+              <div className="flex flex-col items-start max-w-[85%] mr-auto animate-pulse">
+                <span className="text-[10px] font-semibold text-purple-600 dark:text-purple-400 ml-1 mb-1.5 uppercase tracking-wider flex items-center gap-1.5">
+                  <Bot size={11} /> AI Assistant
+                </span>
+                <div className="flex items-center gap-3 pl-1 py-2">
+                  <div className="flex gap-1.5">
+                    <div className="w-2 h-2 bg-purple-500 dark:bg-purple-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
+                    <div className="w-2 h-2 bg-purple-400 dark:bg-purple-500 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
+                    <div className="w-2 h-2 bg-indigo-400 dark:bg-indigo-500 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
                   </div>
+                  {statusMessage && (
+                    <span className="text-[11px] text-slate-400 dark:text-slate-500 font-medium animate-pulse">{statusMessage}</span>
+                  )}
                 </div>
               </div>
             )}
@@ -334,22 +385,22 @@ function App() {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Bottom Chat Input Form Area */}
-          <footer className="p-6 border-t border-slate-850/50 bg-[#070b13]/85 backdrop-blur-md">
+          {/* Bottom Chat Input Panel */}
+          <footer className="p-6 border-t border-slate-100 dark:border-slate-800/80 bg-white/80 dark:bg-[#0d1222]/80 backdrop-blur-md">
             <form onSubmit={handleSubmit} className="relative flex items-center">
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask me a question (e.g. 'What is your experience with Java?')..."
-                className="w-full pl-5 pr-14 py-3.5 bg-slate-900/70 border border-slate-850 focus:border-purple-500/60 focus:ring-1 focus:ring-purple-500/50 rounded-xl outline-none text-slate-100 placeholder-slate-500 text-sm transition-all focus:glow-shadow-purple"
+                className="w-full pl-5 pr-14 py-3.5 bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 focus:border-purple-500/60 dark:focus:border-purple-500/60 rounded-2xl outline-none text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm transition-all shadow-inner focus:ring-1 focus:ring-purple-500/20"
                 disabled={isLoading}
               />
               
               <button
                 type="submit"
                 disabled={!input.trim() || isLoading}
-                className="absolute right-2 px-4 py-2 bg-gradient-to-r from-purple-650 to-indigo-650 hover:from-purple-600 hover:to-indigo-600 disabled:from-slate-800 disabled:to-slate-800 text-white disabled:text-slate-500 rounded-lg cursor-pointer transition-all flex items-center justify-center gap-1 shadow-md shadow-purple-500/5 hover:shadow-purple-500/15"
+                className="absolute right-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-550 hover:to-indigo-550 disabled:from-slate-200 disabled:to-slate-200 dark:disabled:from-slate-800 dark:disabled:to-slate-800 text-white disabled:text-slate-400 dark:disabled:text-slate-600 rounded-xl cursor-pointer transition-all flex items-center justify-center gap-1 shadow-md shadow-purple-500/5 hover:shadow-purple-500/15"
                 title="Send Message"
               >
                 <span className="text-xs font-semibold hidden md:inline">Send</span>
@@ -357,8 +408,8 @@ function App() {
               </button>
             </form>
             
-            <div className="flex items-center justify-between mt-3 text-[10px] text-slate-500 px-1">
-              <span>FastAPI (Uvicorn) + Groq (LLaMA3-8B) Backend</span>
+            <div className="flex items-center justify-between mt-3 text-[10px] text-slate-400 dark:text-slate-500 px-1">
+              <span>FastAPI + Groq Backend</span>
               <span>Select quick action buttons above for instant queries</span>
             </div>
           </footer>
