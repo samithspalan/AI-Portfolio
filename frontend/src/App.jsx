@@ -186,7 +186,7 @@ function App() {
             <div className="flex flex-col items-center mb-6 lg:mb-8 text-center">
               <div className="relative p-1 rounded-full bg-gradient-to-tr from-purple-500 via-pink-500 to-rose-400 shadow-xl shadow-purple-500/10">
                 <img 
-                  src="/avatar.png" 
+                  src="/avatar.jpeg" 
                   alt="Samith S Palan Profile" 
                   className="w-28 h-28 lg:w-32 lg:h-32 rounded-full border-2 border-white dark:border-slate-900 object-cover"
                   onError={(e) => {

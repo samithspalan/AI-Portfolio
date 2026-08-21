@@ -44,6 +44,15 @@ class Experience(BaseModel):
     description: str | None = None
     skills_used: list[str] = []
 
+class Project(BaseModel):
+    title: str
+    subtitle: str | None = None
+    description: str
+    skills: list[str] = []
+    category: str | None = None
+    github_url: str | None = None
+    live_demo_url: str | None = None
+
 class Resume(BaseModel):
     name: str | None = None
     email: str | None = None
@@ -52,7 +61,7 @@ class Resume(BaseModel):
     skills: list[str] = []
     experiences: list[Experience] = []
     education: list[str] = []
-    projects: list[str] = []
+    projects: list[Project] = []
     certifications: list[str] = []
 
 resume_schema = Resume.model_json_schema()
@@ -111,6 +120,7 @@ def parse_resume(resume_text: str) -> Resume:
     3. If a list has no information, return an empty list.
     4. Include internships inside experiences.
     5. Extract skills mentioned across the entire resume.
+    6. For projects, extract details like subtitle, description, skills used, and infer a clean category (e.g. 'AI & Automation', 'Browser Extensions', 'Web Applications').
     """
     
     user_prompt = f"""
@@ -246,9 +256,15 @@ def chat(request: ChatRequest):
 
     try:
         answer = ask_candidate(request.question, cached_resume)
-        return {
-            "answer": answer
-        }
+        response_data = {"answer": answer}
+        
+        # Check if the query is project-related
+        q_lower = request.question.lower()
+        if "project" in q_lower:
+            if cached_resume and cached_resume.projects:
+                response_data["projects"] = [p.model_dump() for p in cached_resume.projects]
+                
+        return response_data
     except Exception as e:
         logger.error(f"Failed to query LLM: {e}")
         raise HTTPException(
