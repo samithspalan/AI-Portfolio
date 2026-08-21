@@ -262,7 +262,32 @@ def chat(request: ChatRequest):
         q_lower = request.question.lower()
         if "project" in q_lower:
             if cached_resume and cached_resume.projects:
-                response_data["projects"] = [p.model_dump() for p in cached_resume.projects]
+                projects_list = []
+                for p in cached_resume.projects:
+                    p_dict = p.model_dump()
+                    title_lower = p.title.lower()
+                    
+                    # Add placeholder URLs if they are missing
+                    if "github" in title_lower or "agent" in title_lower:
+                        if not p_dict.get("github_url"):
+                            p_dict["github_url"] = "https://github.com/samithspalan/github-ai-agent"
+                    elif "stealth" in title_lower or "blocker" in title_lower:
+                        if not p_dict.get("github_url"):
+                            p_dict["github_url"] = "https://github.com/samithspalan/yt-stealth-blocker"
+                        if not p_dict.get("live_demo_url"):
+                            p_dict["live_demo_url"] = "https://yt-stealth-blocker.demo"
+                    elif "kisan" in title_lower or "setu" in title_lower:
+                        if not p_dict.get("github_url"):
+                            p_dict["github_url"] = "https://github.com/samithspalan/kisan-setu"
+                        if not p_dict.get("live_demo_url"):
+                            p_dict["live_demo_url"] = "https://kisan-setu.demo"
+                    
+                    # Fallback GitHub URL
+                    if not p_dict.get("github_url"):
+                        p_dict["github_url"] = "https://github.com/samithspalan"
+                        
+                    projects_list.append(p_dict)
+                response_data["projects"] = projects_list
                 
         return response_data
     except Exception as e:

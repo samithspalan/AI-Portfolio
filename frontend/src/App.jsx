@@ -58,6 +58,137 @@ const Linkedin = ({ size = 16, className = "" }) => (
   </svg>
 );
 
+const getProjectIcon = (category, title) => {
+  const cat = (category || '').toLowerCase();
+  const tit = (title || '').toLowerCase();
+  
+  if (cat.includes('ai') || cat.includes('automation') || tit.includes('ai') || tit.includes('agent')) {
+    return {
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-purple-650 dark:text-purple-400">
+          <rect width="16" height="16" x="4" y="4" rx="2" />
+          <rect width="6" height="6" x="9" y="9" rx="1" />
+          <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3" />
+        </svg>
+      ),
+      bgClass: 'bg-purple-100/70 dark:bg-purple-950/30',
+      badgeClass: 'bg-purple-50 text-purple-700 dark:bg-purple-950/20 dark:text-purple-300 border-purple-100/50 dark:border-purple-900/30'
+    };
+  }
+  
+  if (cat.includes('browser') || cat.includes('extension') || tit.includes('blocker') || tit.includes('stealth')) {
+    return {
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-amber-655 dark:text-amber-400">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+      ),
+      bgClass: 'bg-amber-100/70 dark:bg-amber-950/30',
+      badgeClass: 'bg-amber-50 text-amber-700 dark:bg-amber-950/20 dark:text-amber-300 border-amber-100/50 dark:border-amber-900/30'
+    };
+  }
+  
+  if (cat.includes('web') || cat.includes('app') || tit.includes('kisan') || tit.includes('dashboard')) {
+    return {
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-emerald-650 dark:text-emerald-455">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+          <path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12" />
+        </svg>
+      ),
+      bgClass: 'bg-emerald-100/70 dark:bg-emerald-950/30',
+      badgeClass: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/20 dark:text-emerald-300 border-emerald-100/50 dark:border-emerald-900/30'
+    };
+  }
+  
+  return {
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-sky-600 dark:text-sky-400">
+        <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
+        <path d="m9 12 2 2 4-4" />
+      </svg>
+    ),
+    bgClass: 'bg-sky-100/70 dark:bg-sky-950/30',
+    badgeClass: 'bg-sky-50 text-sky-700 dark:bg-sky-950/20 dark:text-sky-300 border-sky-100/50 dark:border-sky-900/30'
+  };
+};
+
+const ProjectCard = ({ project }) => {
+  const { title, subtitle, description, skills, category, github_url, live_demo_url } = project;
+  const config = getProjectIcon(category, title);
+  
+  return (
+    <div className="w-full relative p-5 md:p-6 bg-white dark:bg-[#0f172a]/60 border border-slate-200/60 dark:border-slate-800/80 rounded-2xl md:rounded-3xl shadow-sm hover:shadow-md transition-all duration-350 flex flex-col gap-4 text-left overflow-hidden">
+      {category && (
+        <div className={`absolute top-4 right-4 text-[10px] md:text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${config.badgeClass}`}>
+          {category}
+        </div>
+      )}
+      
+      <div className="flex gap-4 items-start pr-24">
+        <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${config.bgClass}`}>
+          {config.icon}
+        </div>
+        <div>
+          <h3 className="text-base md:text-lg font-bold text-slate-800 dark:text-slate-100 leading-tight">
+            {title}
+          </h3>
+          {subtitle && (
+            <p className="text-xs md:text-sm text-slate-400 dark:text-slate-500 font-medium mt-1">
+              {subtitle}
+            </p>
+          )}
+        </div>
+      </div>
+      
+      <p className="text-xs md:text-sm text-slate-655 dark:text-slate-350 leading-relaxed font-normal">
+        {description}
+      </p>
+      
+      {skills && skills.length > 0 && (
+        <div className="flex flex-wrap gap-1.5 mt-1">
+          {skills.map((skill, index) => (
+            <span 
+              key={index} 
+              className="text-[10px] md:text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-50 dark:bg-slate-900/60 text-slate-550 dark:text-slate-400 border border-slate-100 dark:border-slate-800/80"
+            >
+              {skill}
+            </span>
+          ))}
+        </div>
+      )}
+      
+      <div className="flex flex-wrap gap-2 mt-2">
+        {github_url && (
+          <a
+            href={github_url}
+            target="_blank"
+            rel="noreferrer"
+            className="px-4 py-2 text-xs font-semibold rounded-xl bg-slate-900 hover:bg-black dark:bg-slate-950 dark:hover:bg-slate-900 text-white flex items-center gap-1.5 transition-all shadow-sm cursor-pointer border border-slate-800 dark:border-slate-900"
+          >
+            <Github size={13} className="text-white" />
+            GitHub
+          </a>
+        )}
+        {live_demo_url && (
+          <a
+            href={live_demo_url}
+            target="_blank"
+            rel="noreferrer"
+            className="px-4 py-2 text-xs font-semibold rounded-xl bg-indigo-650 hover:bg-indigo-750 dark:bg-indigo-700 dark:hover:bg-indigo-805 text-white flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-white">
+              <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            </svg>
+            Live Demo
+          </a>
+        )}
+      </div>
+    </div>
+  );
+};
+
 function App() {
   const [messages, setMessages] = useState([
     {
@@ -131,7 +262,8 @@ function App() {
       const aiMessage = {
         id: `ai-${Date.now()}`,
         sender: 'ai',
-        text: data.answer
+        text: data.answer,
+        projects: data.projects
       };
 
       setMessages(prev => [...prev, aiMessage]);
@@ -347,7 +479,7 @@ function App() {
                     <span className="text-[10px] font-semibold text-purple-600 dark:text-purple-400 ml-1 mb-1.5 uppercase tracking-wider flex items-center gap-1.5">
                       <Bot size={11} className="animate-pulse-slow" /> AI Assistant
                     </span>
-                    <div className="text-slate-750 dark:text-slate-200 text-sm leading-relaxed pl-1 space-y-1">
+                    <div className="text-slate-755 dark:text-slate-200 text-sm leading-relaxed pl-1 space-y-1 w-full">
                       {msg.text.split('\n').map((line, i) => (
                         <p key={i} className={i > 0 ? "mt-1.5" : ""}>
                           {line.startsWith('- ') || line.startsWith('* ') || line.startsWith('&bull;') ? (
@@ -357,6 +489,14 @@ function App() {
                           ) : line}
                         </p>
                       ))}
+                      
+                      {msg.projects && msg.projects.length > 0 && (
+                        <div className="mt-4 space-y-4 w-full">
+                          {msg.projects.map((project, index) => (
+                            <ProjectCard key={index} project={project} />
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </div>
                 )}
