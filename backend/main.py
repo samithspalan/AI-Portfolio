@@ -68,6 +68,7 @@ resume_schema = Resume.model_json_schema()
 
 # Global variable to cache the parsed resume
 cached_resume: Resume | None = None
+cached_additional_details: str = ""
 
 class ChatRequest(BaseModel):
     question: str
@@ -148,7 +149,7 @@ def parse_resume(resume_text: str) -> Resume:
     # Cast to Resume pydantic model
     return Resume(**data)
 
-def ask_candidate(question: str, resume: Resume) -> str:
+def ask_candidate(question: str, resume: Resume, additional_context: str = "") -> str:
     if not api_key:
         raise ValueError("GROQ_API_KEY is not set.")
 
@@ -157,7 +158,11 @@ You are an AI assistant representing a job candidate.
 
 Below is everything you know about the candidate.
 
+Core Resume Details:
 {resume.model_dump_json(indent=2)}
+
+Additional Portfolio & Background Details:
+{additional_context}
 
 Rules:
 
@@ -187,11 +192,23 @@ Rules:
 # Startup event handler for performance caching
 @app.on_event("startup")
 def startup_event():
-    global cached_resume
+    global cached_resume, cached_additional_details
     logger.info("Starting up FastAPI application...")
     
     resume_path = Path("my_resume.pdf")
+    extra_path = Path("additional_details.pdf")
     
+    # Try reading the additional details PDF
+    if extra_path.exists():
+        try:
+            logger.info(f"Reading '{extra_path}'...")
+            cached_additional_details = read_pdf(extra_path)
+            logger.info("SUCCESS: Additional details PDF loaded successfully!")
+        except Exception as e:
+            logger.error(f"ERROR: Failed to read additional details PDF during startup: {e}")
+    else:
+        logger.info(f"'{extra_path}' not found. No additional context loaded.")
+
     # Check if PDF exists
     if not resume_path.exists():
         logger.warning(f"'{resume_path}' not found. Cannot parse and cache on startup. Please generate the PDF.")
@@ -228,8 +245,18 @@ def get_resume():
 
 @app.post("/chat")
 def chat(request: ChatRequest):
-    global cached_resume
+    global cached_resume, cached_additional_details
     
+    # Check if extra details PDF needs to be read on-demand
+    extra_path = Path("additional_details.pdf")
+    if not cached_additional_details and extra_path.exists():
+        try:
+            logger.info("On-demand reading of additional details PDF...")
+            cached_additional_details = read_pdf(extra_path)
+            logger.info("SUCCESS: Additional details PDF cached on-demand!")
+        except Exception as e:
+            logger.error(f"Failed to read additional details PDF on-demand: {e}")
+
     # If the cache is empty (e.g. key was missing or server started before PDF was generated)
     if cached_resume is None:
         # Try parsing on demand if files are ready now
@@ -257,7 +284,7 @@ def chat(request: ChatRequest):
             )
 
     try:
-        answer = ask_candidate(request.question, cached_resume)
+        answer = ask_candidate(request.question, cached_resume, cached_additional_details)
         response_data = {"answer": answer}
         
         # Check if the query is project-related or if the answer discusses projects
