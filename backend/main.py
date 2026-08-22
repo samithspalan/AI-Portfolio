@@ -285,6 +285,8 @@ def chat(request: ChatRequest):
 
     try:
         answer = ask_candidate(request.question, cached_resume, cached_additional_details)
+        # Clean answer to remove any leading/trailing stars (like *****)
+        answer = answer.strip().strip("*").strip()
         response_data = {"answer": answer}
         
         # Check if the query is project-related or if the answer discusses projects
