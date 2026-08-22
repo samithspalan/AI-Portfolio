@@ -285,8 +285,19 @@ def chat(request: ChatRequest):
 
     try:
         answer = ask_candidate(request.question, cached_resume, cached_additional_details)
-        # Clean answer to remove any leading/trailing stars (like *****)
-        answer = answer.strip().strip("*").strip()
+        # Clean answer to remove any markdown bold/italic asterisks while preserving bullet structures
+        cleaned_lines = []
+        for line in answer.split("\n"):
+            stripped = line.lstrip()
+            bullet_prefix = ""
+            for prefix in ["- ", "* ", "• ", "bullet;"]:
+                if stripped.startswith(prefix):
+                    bullet_prefix = prefix
+                    line = stripped[len(prefix):]
+                    break
+            line = line.replace("*", "")
+            cleaned_lines.append(bullet_prefix + line)
+        answer = "\n".join(cleaned_lines).strip()
         response_data = {"answer": answer}
         
         # Check if the query is project-related or if the answer discusses projects
@@ -321,23 +332,19 @@ def chat(request: ChatRequest):
                 p_dict = p.model_dump()
                 title_lower = p.title.lower()
                 
-                # Add placeholder URLs if they are missing
-                if "agent" in title_lower or "github" in title_lower:
-                    if not p_dict.get("github_url"):
-                        p_dict["github_url"] = "https://github.com/samithspalan/github-ai-agent"
-                elif "stealth" in title_lower or "blocker" in title_lower:
-                    if not p_dict.get("github_url"):
-                        p_dict["github_url"] = "https://github.com/samithspalan/yt-stealth-blocker"
-                    if not p_dict.get("live_demo_url"):
-                        p_dict["live_demo_url"] = "https://yt-stealth-blocker.demo"
+                # Set actual project URLs
+                if "agent" in title_lower or "ai-agent" in title_lower:
+                    p_dict["github_url"] = "https://github.com/samithspalan/AI-Agent"
+                    p_dict["live_demo_url"] = "https://ai-agent-1-r12b.onrender.com"
+                elif "stealth" in title_lower or "blocker" in title_lower or "youtube" in title_lower:
+                    p_dict["github_url"] = "https://github.com/samithspalan/Youtube_Blocker_Extention"
+                    p_dict["live_demo_url"] = "https://youtube-blocker-extention-frontend.onrender.com"
                 elif "kisan" in title_lower or "setu" in title_lower:
-                    if not p_dict.get("github_url"):
-                        p_dict["github_url"] = "https://github.com/samithspalan/kisan-setu"
-                    if not p_dict.get("live_demo_url"):
-                        p_dict["live_demo_url"] = "https://kisan-setu.demo"
+                    p_dict["github_url"] = "https://github.com/samithspalan/Stack_Overlords"
+                    p_dict["live_demo_url"] = "https://stack-overlords.vercel.app/"
                 elif "data" in title_lower or "pipeline" in title_lower or "spark" in title_lower:
-                    if not p_dict.get("github_url"):
-                        p_dict["github_url"] = "https://github.com/samithspalan/data-engineering-pipeline"
+                    p_dict["github_url"] = "https://github.com/samithspalan/Data-Engineering-Pipeline"
+                    p_dict["live_demo_url"] = None
                 
                 # Fallback GitHub URL
                 if not p_dict.get("github_url"):
