@@ -678,8 +678,7 @@ function App() {
               </button>
             </form>
             
-            <div className="flex items-center justify-between mt-3 text-[10px] text-slate-400 dark:text-slate-500 px-1">
-              <span>FastAPI + Groq Backend</span>
+            <div className="flex items-center justify-center mt-3 text-[10px] text-slate-400 dark:text-slate-500 px-1">
               <span>Select quick action buttons above for instant queries</span>
             </div>
           </footer>
