@@ -341,7 +341,7 @@ def chat(request: ChatRequest):
                     p_dict["live_demo_url"] = "https://youtube-blocker-extention-frontend.onrender.com"
                 elif "kisan" in title_lower or "setu" in title_lower:
                     p_dict["github_url"] = "https://github.com/samithspalan/Stack_Overlords"
-                    p_dict["live_demo_url"] = "https://stack-overlords.vercel.app/"
+                    p_dict["live_demo_url"] = "https://stack-overlords.onrender.com/"
                 elif "data" in title_lower or "pipeline" in title_lower or "spark" in title_lower:
                     p_dict["github_url"] = "https://github.com/samithspalan/Data-Engineering-Pipeline"
                     p_dict["live_demo_url"] = None
