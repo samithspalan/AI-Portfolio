@@ -77,61 +77,55 @@ def generate_resume_pdf(output_path):
 
     # Header
     story.append(Paragraph("Samith S Palan", title_style))
-    story.append(Paragraph("Email: samith.palan@example.com | Phone: +1 (123) 456-7890 | GitHub: github.com/samithspalan | LinkedIn: linkedin.com/in/samithspalan", subtitle_style))
+    story.append(Paragraph("Phone: +91 7019024402 | Email: samithpalan@gmail.com | GitHub: github.com/samithspalan", subtitle_style))
     story.append(Spacer(1, 10))
-
-    # Summary
-    story.append(Paragraph("Professional Summary", section_heading))
-    story.append(Paragraph(
-        "Highly skilled and results-driven Software Engineer with over 5 years of experience in full-stack web development. "
-        "Proficient in designing scalable backend APIs using Python (FastAPI, Django) and Java (Spring Boot), as well as building "
-        "responsive user interfaces with React and Tailwind CSS. Experienced in MongoDB and SQL database administration and cloud deployments.",
-        body_style
-    ))
-    story.append(Spacer(1, 8))
 
     # Education
     story.append(Paragraph("Education", section_heading))
-    story.append(Paragraph("<b>Bachelor of Science in Computer Science</b> - State University (Graduated May 2020)", body_style))
+    story.append(Paragraph("<b>Sahyadri College of Engineering and Management</b> - Mangaluru, India", body_style))
+    story.append(Paragraph("Bachelor of Engineering in Computer Science (2023 - 2027)", body_style))
     story.append(Spacer(1, 8))
 
-    # Experience
-    story.append(Paragraph("Professional Experience", section_heading))
-    
-    story.append(Paragraph("<b>Senior Software Engineer</b> - Tech Solutions Inc. (Jan 2023 - Present)", body_style))
-    story.append(Paragraph("&bull; Led a team of 3 developers to rebuild an e-commerce platform using React, FastAPI, and MongoDB, resulting in a 40% improvement in page load speeds.", bullet_style))
-    story.append(Paragraph("&bull; Architected and deployed microservices in Docker containers on AWS, enhancing application scalability.", bullet_style))
-    story.append(Paragraph("&bull; Integrated various third-party payment gateways and notification systems safely.", bullet_style))
-    
-    story.append(Paragraph("<b>Software Engineer</b> - Web Innovations LLC (Jun 2020 - Dec 2022)", body_style))
-    story.append(Paragraph("&bull; Maintained and extended enterprise Java / Spring Boot applications serving over 50,000 active daily users.", bullet_style))
-    story.append(Paragraph("&bull; Developed responsive, accessible frontend dashboards with React and Redux, improving user engagement by 20%.", bullet_style))
-    story.append(Paragraph("&bull; Wrote automated unit and integration tests using PyTest and JUnit, raising test coverage from 60% to 85%.", bullet_style))
+    # Technical Skills
+    story.append(Paragraph("Technical Skills", section_heading))
+    story.append(Paragraph("<b>Languages:</b> C, JavaScript (ES6+), Java, SQL", body_style))
+    story.append(Paragraph("<b>Frameworks:</b> React.js, Node.js, Express.js, Zustand", body_style))
+    story.append(Paragraph("<b>Tools & Databases:</b> MongoDB, Socket.io, Git/GitHub, Postman, WebSockets, Docker, AWS", body_style))
     story.append(Spacer(1, 8))
 
     # Projects
     story.append(Paragraph("Key Projects", section_heading))
     
-    story.append(Paragraph("<b>AI Resume Chat Assistant</b>", body_style))
-    story.append(Paragraph("&bull; Created a full-stack dashboard allowing users to query a resume PDF using FastAPI, PyPDF, and Groq (LLaMA-3).", bullet_style))
-    story.append(Paragraph("&bull; Built a modern React + Tailwind UI with a responsive chat history and quick-action query pills.", bullet_style))
+    # Project 1
+    story.append(Paragraph("<b>Autonomous GitHub AI Agent</b> (React.js, Node.js, Groq API, GitHub API) - 2026", body_style))
+    story.append(Paragraph("&bull; Engineered an autonomous AI workflow utilizing the Groq API that automatically inspects Pull Requests, performs intelligent code corrections, and commits fixes directly to the repository.", bullet_style))
+    story.append(Paragraph("&bull; Developed an automated discovery engine to search, filter, and clone suitable GitHub repositories, enabling rapid scaffolding of local workspaces.", bullet_style))
+    story.append(Paragraph("&bull; Integrated a comprehensive suite of AI-powered developer tools, featuring a code generator, multi-language syntax converter, code explainer, and cyclomatic complexity analyzer.", bullet_style))
+    story.append(Paragraph("&bull; Architected a full-stack control dashboard using React.js and Node.js/Express to monitor real-time agent execution logs and visualize codebase analytics.", bullet_style))
+    story.append(Paragraph("&bull; Implemented secure backend routes and authentication to manage user sessions and securely handle GitHub repository access and automated agent operations.", bullet_style))
+    story.append(Spacer(1, 6))
+
+    # Project 2
+    story.append(Paragraph("<b>YT Stealth Blocker - YouTube Distraction Blocker & Analytics</b> (Manifest V3, MERN) - 2026", body_style))
+    story.append(Paragraph("&bull; Engineered a full-stack browser extension using Manifest V3 to block targeted YouTube content and track watch-time metrics with custom idle-state detection.", bullet_style))
+    story.append(Paragraph("&bull; Implemented an event-driven service worker and a robust message-passing pipeline to securely bridge isolated content scripts with popup and background environments.", bullet_style))
+    story.append(Paragraph("&bull; Developed a backend API and analytics dashboard to sync user-defined blocking preferences and real-time usage metrics across sessions.", bullet_style))
+    story.append(Paragraph("&bull; Managed state persistence using browser storage APIs and deployed production infrastructure to securely handle client-server communication.", bullet_style))
+    story.append(Spacer(1, 6))
+
+    # Project 3
+    story.append(Paragraph("<b>Kisan Setu - Agricultural Supply Chain Dashboard</b> (React, Node.js) - 2026", body_style))
+    story.append(Paragraph("&bull; Developed a real-time dashboard for farmers to track market crop prices and perform short-term trend analysis, facilitating data-driven decision making for rural agricultural producers.", bullet_style))
+    story.append(Paragraph("&bull; Established a direct-to-consumer digital marketplace aimed at eliminating intermediaries, significantly improving the profit transparency and transaction speed for local farmers.", bullet_style))
+    story.append(Paragraph("&bull; Built a low-latency communication interface using WebSockets to bridge the gap between farmers and urban customers, ensuring transparent negotiation and real-time transaction updates.", bullet_style))
+    story.append(Spacer(1, 8))
+
+    # Achievements
+    story.append(Paragraph("Achievements", section_heading))
+    story.append(Paragraph("&bull; <b>Technical Mentor - Synergia Event:</b> Mentored girls from local government schools to design and construct science model projects, providing hands-on guidance in logic, hardware selection, and project presentation.", bullet_style))
+    story.append(Paragraph("&bull; <b>National Level Hackathon Participant:</b> Represented Sahyadri College at St. Aloysius College; developed a functional prototype for a social-impact solution under intense 24-hour time constraints.", bullet_style))
+    story.append(Paragraph("&bull; <b>Open Source Contribution:</b> Actively maintaining a GitHub portfolio with multiple repositories focusing on MERN development, real-time communication systems, and AI-integrated web applications.", bullet_style))
     
-    story.append(Paragraph("<b>Smart Home IoT Panel</b>", body_style))
-    story.append(Paragraph("&bull; Built a real-time monitor for IoT sensors using Java, Python, and WebSockets.", bullet_style))
-    story.append(Spacer(1, 8))
-
-    # Skills
-    story.append(Paragraph("Technical Skills", section_heading))
-    story.append(Paragraph("<b>Languages:</b> Python, Java, JavaScript, HTML, CSS, SQL", body_style))
-    story.append(Paragraph("<b>Frameworks:</b> React, FastAPI, Spring Boot, Node.js", body_style))
-    story.append(Paragraph("<b>Databases & Tools:</b> MongoDB, PostgreSQL, Git, Docker, AWS", body_style))
-    story.append(Spacer(1, 8))
-
-    # Awards & Certifications
-    story.append(Paragraph("Awards & Certifications", section_heading))
-    story.append(Paragraph("&bull; AWS Certified Solutions Architect &ndash; Associate (2024)", bullet_style))
-    story.append(Paragraph("&bull; Outstanding Developer Award &ndash; Tech Solutions Inc. (2023)", bullet_style))
-
     doc.build(story)
     print(f"PDF generated successfully at: {output_path}")
 

@@ -58,59 +58,134 @@ const Linkedin = ({ size = 16, className = "" }) => (
   </svg>
 );
 
+const TwitterX = ({ size = 16, className = "" }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className={className}
+  >
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+  </svg>
+);
+
+const Instagram = ({ size = 16, className = "" }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+  </svg>
+);
+
+const Leetcode = ({ size = 16, className = "" }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className={className}
+  >
+    <path d="M13.483 0a1.374 1.374 0 0 0-.961.414l-9.77 9.77a1.375 1.375 0 0 0 0 1.942l4 4a1.375 1.375 0 0 0 1.942 0l9.77-9.77a1.375 1.375 0 0 0 0-1.942l-4-4A1.374 1.374 0 0 0 13.483 0zm-6.18 10.732a.573.573 0 0 1 .81 0l3.242 3.243a.573.573 0 1 1-.81.81l-3.242-3.243a.573.573 0 0 1 0-.81zM22 13.629c0-.756-.613-1.37-1.37-1.37H10.873a.047.047 0 0 0-.036.015l-1.077 1.078c-.534.534-1.397.534-1.93 0L4.316 9.839c-.533-.534-.533-1.4 0-1.933L8.03 4.19c.534-.534 1.398-.534 1.931 0l1.077 1.078a.047.047 0 0 0 .036.015h9.757c.757 0 1.37-.614 1.37-1.37v-2.54z"/>
+  </svg>
+);
+
 const getProjectIcon = (category, title) => {
   const cat = (category || '').toLowerCase();
   const tit = (title || '').toLowerCase();
   
-  if (cat.includes('ai') || cat.includes('automation') || tit.includes('ai') || tit.includes('agent')) {
+  if (cat.includes('ai') || cat.includes('automation') || cat.includes('security') || tit.includes('ai') || tit.includes('agent') || tit.includes('guard')) {
     return {
       icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-purple-650 dark:text-purple-400">
-          <rect width="16" height="16" x="4" y="4" rx="2" />
-          <rect width="6" height="6" x="9" y="9" rx="1" />
-          <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3" />
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-purple-600 dark:text-purple-400">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
         </svg>
       ),
       bgClass: 'bg-purple-100/70 dark:bg-purple-950/30',
-      badgeClass: 'bg-purple-50 text-purple-700 dark:bg-purple-950/20 dark:text-purple-300 border-purple-100/50 dark:border-purple-900/30'
+      badgeClass: 'bg-purple-50 text-purple-700 dark:bg-purple-950/20 dark:text-purple-300 border-purple-100/50 dark:border-purple-900/30',
+      cardBorderClass: 'border-purple-200 dark:border-purple-950/40 shadow-purple-500/5'
+    };
+  }
+  
+  if (cat.includes('web3') || cat.includes('blockchain') || cat.includes('decentralized') || cat.includes('crypt') || tit.includes('chain') || tit.includes('cred')) {
+    return {
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-sky-600 dark:text-sky-400">
+          <ellipse cx="12" cy="5" rx="9" ry="3" />
+          <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+          <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3" />
+        </svg>
+      ),
+      bgClass: 'bg-sky-100/70 dark:bg-sky-950/30',
+      badgeClass: 'bg-sky-50 text-sky-700 dark:bg-sky-950/20 dark:text-sky-300 border-sky-100/50 dark:border-sky-900/30',
+      cardBorderClass: 'border-sky-200 dark:border-sky-950/40 shadow-sky-500/5'
+    };
+  }
+
+  if (cat.includes('vision') || cat.includes('eye') || tit.includes('eye') || tit.includes('vision') || tit.includes('olivia')) {
+    return {
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-indigo-600 dark:text-indigo-400">
+          <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+      ),
+      bgClass: 'bg-indigo-100/70 dark:bg-indigo-950/30',
+      badgeClass: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/20 dark:text-indigo-300 border-indigo-100/50 dark:border-indigo-900/30',
+      cardBorderClass: 'border-indigo-200 dark:border-indigo-950/40 shadow-indigo-500/5'
     };
   }
   
   if (cat.includes('browser') || cat.includes('extension') || tit.includes('blocker') || tit.includes('stealth')) {
     return {
       icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-amber-655 dark:text-amber-400">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-          <path d="m9 12 2 2 4-4" />
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-amber-600 dark:text-amber-400">
+          <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
         </svg>
       ),
       bgClass: 'bg-amber-100/70 dark:bg-amber-950/30',
-      badgeClass: 'bg-amber-50 text-amber-700 dark:bg-amber-950/20 dark:text-amber-300 border-amber-100/50 dark:border-amber-900/30'
+      badgeClass: 'bg-amber-50 text-amber-700 dark:bg-amber-950/20 dark:text-amber-300 border-amber-100/50 dark:border-amber-900/30',
+      cardBorderClass: 'border-amber-200 dark:border-amber-950/40 shadow-amber-500/5'
     };
   }
   
-  if (cat.includes('web') || cat.includes('app') || tit.includes('kisan') || tit.includes('dashboard')) {
+  if (cat.includes('web') || cat.includes('app') || tit.includes('kisan') || tit.includes('setu') || tit.includes('dashboard')) {
     return {
       icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-emerald-650 dark:text-emerald-455">
-          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-          <path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12" />
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-emerald-655 dark:text-emerald-400">
+          <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-2-4-3.5c-.5 1.5-2 2-4 3.5S5 13 5 15a7 7 0 0 0 7 7z" />
         </svg>
       ),
       bgClass: 'bg-emerald-100/70 dark:bg-emerald-950/30',
-      badgeClass: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/20 dark:text-emerald-300 border-emerald-100/50 dark:border-emerald-900/30'
+      badgeClass: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/20 dark:text-emerald-300 border-emerald-100/50 dark:border-emerald-900/30',
+      cardBorderClass: 'border-emerald-200 dark:border-emerald-950/40 shadow-emerald-500/5'
     };
   }
   
   return {
     icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-sky-600 dark:text-sky-400">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-sky-600 dark:text-sky-400">
         <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
         <path d="m9 12 2 2 4-4" />
       </svg>
     ),
     bgClass: 'bg-sky-100/70 dark:bg-sky-950/30',
-    badgeClass: 'bg-sky-50 text-sky-700 dark:bg-sky-950/20 dark:text-sky-300 border-sky-100/50 dark:border-sky-900/30'
+    badgeClass: 'bg-sky-50 text-sky-700 dark:bg-sky-950/20 dark:text-sky-300 border-sky-100/50 dark:border-sky-900/30',
+    cardBorderClass: 'border-sky-200 dark:border-sky-950/40 shadow-sky-500/5'
   };
 };
 
@@ -119,7 +194,7 @@ const ProjectCard = ({ project }) => {
   const config = getProjectIcon(category, title);
   
   return (
-    <div className="w-full relative p-5 md:p-6 bg-white dark:bg-[#0f172a]/60 border border-slate-200/60 dark:border-slate-800/80 rounded-2xl md:rounded-3xl shadow-sm hover:shadow-md transition-all duration-350 flex flex-col gap-4 text-left overflow-hidden">
+    <div className={`w-full relative p-5 md:p-6 bg-white dark:bg-[#0f172a]/60 border ${config.cardBorderClass} rounded-[28px] md:rounded-[32px] shadow-sm hover:shadow-md transition-all duration-350 flex flex-col gap-4 text-left overflow-hidden`}>
       {category && (
         <div className={`absolute top-4 right-4 text-[10px] md:text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${config.badgeClass}`}>
           {category}
@@ -135,14 +210,14 @@ const ProjectCard = ({ project }) => {
             {title}
           </h3>
           {subtitle && (
-            <p className="text-xs md:text-sm text-slate-400 dark:text-slate-500 font-medium mt-1">
+            <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-1 font-medium italic">
               {subtitle}
             </p>
           )}
         </div>
       </div>
       
-      <p className="text-xs md:text-sm text-slate-655 dark:text-slate-350 leading-relaxed font-normal">
+      <p className="text-xs md:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
         {description}
       </p>
       
@@ -151,7 +226,7 @@ const ProjectCard = ({ project }) => {
           {skills.map((skill, index) => (
             <span 
               key={index} 
-              className="text-[10px] md:text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-50 dark:bg-slate-900/60 text-slate-550 dark:text-slate-400 border border-slate-100 dark:border-slate-800/80"
+              className="text-[10px] md:text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100/60 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 border border-slate-200/20 dark:border-slate-800/80"
             >
               {skill}
             </span>
@@ -165,7 +240,7 @@ const ProjectCard = ({ project }) => {
             href={github_url}
             target="_blank"
             rel="noreferrer"
-            className="px-4 py-2 text-xs font-semibold rounded-xl bg-slate-900 hover:bg-black dark:bg-slate-950 dark:hover:bg-slate-900 text-white flex items-center gap-1.5 transition-all shadow-sm cursor-pointer border border-slate-800 dark:border-slate-900"
+            className="px-4 py-2.5 text-xs font-semibold rounded-xl bg-slate-900 hover:bg-black dark:bg-slate-950 dark:hover:bg-slate-900 text-white flex items-center gap-1.5 transition-all shadow-sm cursor-pointer border border-slate-850 dark:border-slate-900"
           >
             <Github size={13} className="text-white" />
             GitHub
@@ -176,7 +251,7 @@ const ProjectCard = ({ project }) => {
             href={live_demo_url}
             target="_blank"
             rel="noreferrer"
-            className="px-4 py-2 text-xs font-semibold rounded-xl bg-indigo-650 hover:bg-indigo-750 dark:bg-indigo-700 dark:hover:bg-indigo-805 text-white flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
+            className="px-4 py-2.5 text-xs font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-white">
               <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
@@ -221,12 +296,12 @@ function App() {
   }, [messages, isLoading]);
 
   const presetQuestions = [
-    { label: 'About', query: 'Tell me about yourself and your professional journey.', colorClass: 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100 dark:bg-rose-950/30 dark:text-rose-300 dark:border-rose-900/40', icon: <User size={12} /> },
-    { label: 'Skills', query: 'What are your core technical skills and expertise?', colorClass: 'bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100 dark:bg-sky-950/30 dark:text-sky-300 dark:border-sky-900/40', icon: <Code2 size={12} /> },
-    { label: 'Projects', query: 'Could you describe some of your key software engineering projects?', colorClass: 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100 dark:bg-amber-950/30 dark:text-amber-300 dark:border-amber-900/40', icon: <Terminal size={12} /> },
-    { label: 'Education', query: 'Where did you study, and what are your educational qualifications?', colorClass: 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-950/30 dark:text-emerald-300 dark:border-emerald-900/40', icon: <GraduationCap size={12} /> },
-    { label: 'Awards', query: 'What professional awards, certifications, or achievements do you have?', colorClass: 'bg-orange-50 text-orange-700 border-orange-200 hover:bg-orange-100 dark:bg-orange-950/30 dark:text-orange-300 dark:border-orange-900/40', icon: <Award size={12} /> },
-    { label: 'Contact', query: 'How can someone reach out to you or contact you?', colorClass: 'bg-purple-50 text-purple-700 border-purple-200 hover:bg-purple-100 dark:bg-purple-950/30 dark:text-purple-300 dark:border-purple-900/40', icon: <Mail size={12} /> }
+    { label: 'About', query: 'Tell me about yourself and your professional journey.', colorClass: 'bg-[#fdf2f8] text-[#db2777] border-[#fbcfe8] hover:bg-[#fce7f3] dark:bg-[#50123c]/20 dark:text-[#f472b6] dark:border-[#9d174d]/30', icon: <User size={14} /> },
+    { label: 'Skills', query: 'What are your core technical skills and expertise?', colorClass: 'bg-[#ecfeff] text-[#0891b2] border-[#c5f6fa] hover:bg-[#cffafe] dark:bg-[#083344]/20 dark:text-[#22d3ee] dark:border-[#155e75]/30', icon: <Code2 size={14} /> },
+    { label: 'Projects', query: 'Could you describe some of your key software engineering projects?', colorClass: 'bg-[#fefce8] text-[#ca8a04] border-[#fef08a] hover:bg-[#fef9c3] dark:bg-[#422006]/20 dark:text-[#facc15] dark:border-[#713f12]/30', icon: <Terminal size={14} /> },
+    { label: 'Education', query: 'Where did you study, and what are your educational qualifications?', colorClass: 'bg-[#f0fdf4] text-[#16a34a] border-[#bbf7d0] hover:bg-[#dcfce7] dark:bg-[#064e3b]/20 dark:text-[#4ade80] dark:border-[#065f46]/30', icon: <GraduationCap size={14} /> },
+    { label: 'Awards', query: 'What professional awards, certifications, or achievements do you have?', colorClass: 'bg-[#fff7ed] text-[#ea580c] border-[#ffedd5] hover:bg-[#ffe5d9] dark:bg-[#431407]/20 dark:text-[#fb923c] dark:border-[#7c2d12]/30', icon: <Award size={14} /> },
+    { label: 'Contact', query: 'How can someone reach out to you or contact you?', colorClass: 'bg-[#faf5ff] text-[#9333ea] border-[#e9d5ff] hover:bg-[#f3e8ff] dark:bg-[#3b0764]/20 dark:text-[#c084fc] dark:border-[#581c87]/30', icon: <Mail size={14} /> }
   ];
 
   const handleSendMessage = async (text) => {
@@ -329,7 +404,7 @@ function App() {
               <h2 className="mt-4 text-xl font-bold text-slate-800 dark:text-slate-100 tracking-tight">Samith S Palan</h2>
               <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">Software Engineer</p>
               <p className="text-xs font-medium text-slate-400 dark:text-slate-500 mt-2 text-center max-w-[200px]">
-                React • Java • Python • FastAPI • MongoDB
+                React.js • Node.js • Express.js • JavaScript • MongoDB
               </p>
             </div>
           </div>
@@ -337,42 +412,51 @@ function App() {
           {/* Socials & Settings Panel */}
           <div className="flex flex-col items-center gap-3 mt-4 lg:mt-0">
             {/* Primary Social Buttons Row */}
-            <div className="flex justify-center gap-2">
+            <div className="flex justify-center gap-2 flex-wrap">
               <a 
                 href="http://localhost:8000/resume" 
                 target="_blank" 
                 rel="noreferrer"
-                className="w-12 h-12 rounded-2xl bg-red-500 hover:bg-red-655 text-white flex items-center justify-center shadow-lg shadow-red-500/20 transition-all hover:-translate-y-0.5 cursor-pointer"
+                className="w-10 h-10 rounded-xl bg-red-500 hover:bg-red-600 text-white flex items-center justify-center shadow-md shadow-red-500/20 transition-all hover:-translate-y-0.5 cursor-pointer"
                 title="Resume PDF"
               >
-                <FileText size={20} />
+                <FileText size={18} />
               </a>
               <a 
                 href="https://github.com/samithspalan" 
                 target="_blank" 
                 rel="noreferrer"
-                className="w-12 h-12 rounded-2xl bg-slate-900 hover:bg-black text-white flex items-center justify-center shadow-lg shadow-slate-900/10 transition-all hover:-translate-y-0.5 cursor-pointer"
+                className="w-10 h-10 rounded-xl bg-slate-900 hover:bg-black text-white flex items-center justify-center shadow-md shadow-slate-900/10 transition-all hover:-translate-y-0.5 cursor-pointer"
                 title="GitHub"
               >
-                <Github size={20} />
+                <Github size={18} />
               </a>
               <a 
-                href="http://localhost:8000/resume" 
+                href="https://www.linkedin.com/in/samith-s-palan-695868291/" 
                 target="_blank" 
                 rel="noreferrer"
-                className="w-12 h-12 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white flex items-center justify-center shadow-lg shadow-amber-500/20 transition-all hover:-translate-y-0.5 cursor-pointer"
-                title="Resume Link"
-              >
-                <Briefcase size={20} />
-              </a>
-              <a 
-                href="https://linkedin.com" 
-                target="_blank" 
-                rel="noreferrer"
-                className="w-12 h-12 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white flex items-center justify-center shadow-lg shadow-sky-500/20 transition-all hover:-translate-y-0.5 cursor-pointer"
+                className="w-10 h-10 rounded-xl bg-sky-500 hover:bg-sky-600 text-white flex items-center justify-center shadow-md shadow-sky-500/20 transition-all hover:-translate-y-0.5 cursor-pointer"
                 title="LinkedIn"
               >
-                <Linkedin size={20} />
+                <Linkedin size={18} />
+              </a>
+              <a 
+                href="https://x.com/samith17118" 
+                target="_blank" 
+                rel="noreferrer"
+                className="w-10 h-10 rounded-xl bg-black hover:bg-slate-900 text-white flex items-center justify-center shadow-md shadow-black/20 transition-all hover:-translate-y-0.5 cursor-pointer"
+                title="Twitter / X"
+              >
+                <TwitterX size={16} />
+              </a>
+              <a 
+                href="https://www.instagram.com/samith_s_/" 
+                target="_blank" 
+                rel="noreferrer"
+                className="w-10 h-10 rounded-xl bg-gradient-to-tr from-yellow-500 via-pink-500 to-purple-600 hover:opacity-90 text-white flex items-center justify-center shadow-md shadow-pink-500/20 transition-all hover:-translate-y-0.5 cursor-pointer"
+                title="Instagram"
+              >
+                <Instagram size={18} />
               </a>
             </div>
 
@@ -417,7 +501,7 @@ function App() {
                 <button
                   key={item.label}
                   onClick={() => handleSendMessage(item.query)}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer shadow-sm hover:-translate-y-0.5 flex items-center gap-1.5 ${item.colorClass}`}
+                  className={`px-5 py-2.5 rounded-2xl text-[13px] md:text-sm font-semibold border transition-all cursor-pointer shadow-sm hover:-translate-y-0.5 flex items-center gap-2 justify-center shrink-0 ${item.colorClass}`}
                 >
                   {item.icon}
                   {item.label}

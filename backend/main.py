@@ -171,6 +171,8 @@ Rules:
 4. Be professional.
 
 5. Answer as if HR is interviewing this candidate.
+
+6. If the user asks a general question to list, show, or describe the candidate's projects, keep the text response extremely brief (1-2 sentences, e.g., "Here are my key software engineering projects:") and do NOT list the projects or write out their bulleted details in the text, because the frontend will automatically render interactive cards for them. However, if the user asks a specific technical or architectural question about a single project, answer it fully and detailedly.
 """
 
     response = client.chat.completions.create(
@@ -258,36 +260,57 @@ def chat(request: ChatRequest):
         answer = ask_candidate(request.question, cached_resume)
         response_data = {"answer": answer}
         
-        # Check if the query is project-related
+        # Check if the query is project-related or if the answer discusses projects
         q_lower = request.question.lower()
-        if "project" in q_lower:
-            if cached_resume and cached_resume.projects:
-                projects_list = []
-                for p in cached_resume.projects:
-                    p_dict = p.model_dump()
-                    title_lower = p.title.lower()
-                    
-                    # Add placeholder URLs if they are missing
-                    if "github" in title_lower or "agent" in title_lower:
-                        if not p_dict.get("github_url"):
-                            p_dict["github_url"] = "https://github.com/samithspalan/github-ai-agent"
-                    elif "stealth" in title_lower or "blocker" in title_lower:
-                        if not p_dict.get("github_url"):
-                            p_dict["github_url"] = "https://github.com/samithspalan/yt-stealth-blocker"
-                        if not p_dict.get("live_demo_url"):
-                            p_dict["live_demo_url"] = "https://yt-stealth-blocker.demo"
-                    elif "kisan" in title_lower or "setu" in title_lower:
-                        if not p_dict.get("github_url"):
-                            p_dict["github_url"] = "https://github.com/samithspalan/kisan-setu"
-                        if not p_dict.get("live_demo_url"):
-                            p_dict["live_demo_url"] = "https://kisan-setu.demo"
-                    
-                    # Fallback GitHub URL
+        ans_lower = answer.lower()
+        
+        is_project_query = any(w in q_lower for w in ["project", "build", "develop", "work", "portfolio", "created", "engineered", "made", "github ai", "stealth blocker", "kisan setu"])
+        is_project_in_ans = False
+        if cached_resume and cached_resume.projects:
+            is_project_in_ans = any(p.title.lower() in ans_lower for p in cached_resume.projects)
+            
+        if (is_project_query or is_project_in_ans) and cached_resume and cached_resume.projects:
+            projects_list = []
+            
+            # Check if they are asking about a specific project
+            specific_projects = []
+            for p in cached_resume.projects:
+                t_lower = p.title.lower()
+                if "agent" in t_lower and ("agent" in q_lower or "github ai" in q_lower):
+                    specific_projects.append(p)
+                elif "stealth" in t_lower and ("stealth" in q_lower or "blocker" in q_lower or "youtube" in q_lower or "yt" in q_lower):
+                    specific_projects.append(p)
+                elif "kisan" in t_lower and ("kisan" in q_lower or "setu" in q_lower or "agriculture" in q_lower or "crop" in q_lower):
+                    specific_projects.append(p)
+            
+            # If we found specific project mentions, only show those. Otherwise, show all.
+            targets = specific_projects if specific_projects else cached_resume.projects
+            
+            for p in targets:
+                p_dict = p.model_dump()
+                title_lower = p.title.lower()
+                
+                # Add placeholder URLs if they are missing
+                if "agent" in title_lower or "github" in title_lower:
                     if not p_dict.get("github_url"):
-                        p_dict["github_url"] = "https://github.com/samithspalan"
-                        
-                    projects_list.append(p_dict)
-                response_data["projects"] = projects_list
+                        p_dict["github_url"] = "https://github.com/samithspalan/github-ai-agent"
+                elif "stealth" in title_lower or "blocker" in title_lower:
+                    if not p_dict.get("github_url"):
+                        p_dict["github_url"] = "https://github.com/samithspalan/yt-stealth-blocker"
+                    if not p_dict.get("live_demo_url"):
+                        p_dict["live_demo_url"] = "https://yt-stealth-blocker.demo"
+                elif "kisan" in title_lower or "setu" in title_lower:
+                    if not p_dict.get("github_url"):
+                        p_dict["github_url"] = "https://github.com/samithspalan/kisan-setu"
+                    if not p_dict.get("live_demo_url"):
+                        p_dict["live_demo_url"] = "https://kisan-setu.demo"
+                
+                # Fallback GitHub URL
+                if not p_dict.get("github_url"):
+                    p_dict["github_url"] = "https://github.com/samithspalan"
+                    
+                projects_list.append(p_dict)
+            response_data["projects"] = projects_list
                 
         return response_data
     except Exception as e:
