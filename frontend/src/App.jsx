@@ -21,6 +21,8 @@ import {
   Mail
 } from 'lucide-react';
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+
 const Github = ({ size = 16, className = "" }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -345,7 +347,7 @@ function App() {
     setStatusMessage('Consulting resume cache...');
 
     try {
-      const response = await fetch('http://localhost:8000/chat', {
+      const response = await fetch(`${API_BASE_URL}/chat`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -373,7 +375,7 @@ function App() {
       const errorMessage = {
         id: `err-${Date.now()}`,
         sender: 'ai',
-        text: `Sorry, I encountered an error while processing your request: "${error.message}". Please make sure the backend is running at http://localhost:8000 and the GROQ_API_KEY is configured in your backend .env file.`
+        text: `Sorry, I encountered an error while processing your request: "${error.message}". Please make sure the backend is running at ${API_BASE_URL} and the GROQ_API_KEY is configured in your backend .env file.`
       };
       setMessages(prev => [...prev, errorMessage]);
     } finally {
@@ -440,7 +442,7 @@ function App() {
             {/* Primary Social Buttons Row */}
             <div className="flex justify-center gap-2 flex-wrap">
               <a 
-                href="http://localhost:8000/resume" 
+                href={`${API_BASE_URL}/resume`} 
                 target="_blank" 
                 rel="noreferrer"
                 className="w-10 h-10 rounded-xl bg-red-500 hover:bg-red-600 text-white flex items-center justify-center shadow-md shadow-red-500/20 transition-all hover:-translate-y-0.5 cursor-pointer"
