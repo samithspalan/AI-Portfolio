@@ -196,16 +196,16 @@ def startup_event():
     logger.info("Starting up FastAPI application...")
     
     resume_path = Path("my_resume.pdf")
-    extra_path = Path("additional_details.pdf")
+    extra_path = Path("additional_details.txt")
     
-    # Try reading the additional details PDF
+    # Try reading the additional details text file
     if extra_path.exists():
         try:
             logger.info(f"Reading '{extra_path}'...")
-            cached_additional_details = read_pdf(extra_path)
-            logger.info("SUCCESS: Additional details PDF loaded successfully!")
+            cached_additional_details = extra_path.read_text(encoding="utf-8")
+            logger.info("SUCCESS: Additional details TXT loaded successfully!")
         except Exception as e:
-            logger.error(f"ERROR: Failed to read additional details PDF during startup: {e}")
+            logger.error(f"ERROR: Failed to read additional details TXT during startup: {e}")
     else:
         logger.info(f"'{extra_path}' not found. No additional context loaded.")
 
@@ -247,15 +247,15 @@ def get_resume():
 def chat(request: ChatRequest):
     global cached_resume, cached_additional_details
     
-    # Check if extra details PDF needs to be read on-demand
-    extra_path = Path("additional_details.pdf")
+    # Check if extra details TXT needs to be read on-demand
+    extra_path = Path("additional_details.txt")
     if not cached_additional_details and extra_path.exists():
         try:
-            logger.info("On-demand reading of additional details PDF...")
-            cached_additional_details = read_pdf(extra_path)
-            logger.info("SUCCESS: Additional details PDF cached on-demand!")
+            logger.info("On-demand reading of additional details TXT...")
+            cached_additional_details = extra_path.read_text(encoding="utf-8")
+            logger.info("SUCCESS: Additional details TXT cached on-demand!")
         except Exception as e:
-            logger.error(f"Failed to read additional details PDF on-demand: {e}")
+            logger.error(f"Failed to read additional details TXT on-demand: {e}")
 
     # If the cache is empty (e.g. key was missing or server started before PDF was generated)
     if cached_resume is None:
@@ -291,7 +291,7 @@ def chat(request: ChatRequest):
         q_lower = request.question.lower()
         ans_lower = answer.lower()
         
-        is_project_query = any(w in q_lower for w in ["project", "build", "develop", "work", "portfolio", "created", "engineered", "made", "github ai", "stealth blocker", "kisan setu"])
+        is_project_query = any(w in q_lower for w in ["project", "build", "develop", "work", "portfolio", "created", "engineered", "made", "github ai", "stealth blocker", "kisan setu", "data engineering", "pipeline", "spark", "airflow"])
         is_project_in_ans = False
         if cached_resume and cached_resume.projects:
             is_project_in_ans = any(p.title.lower() in ans_lower for p in cached_resume.projects)
@@ -308,6 +308,8 @@ def chat(request: ChatRequest):
                 elif "stealth" in t_lower and ("stealth" in q_lower or "blocker" in q_lower or "youtube" in q_lower or "yt" in q_lower):
                     specific_projects.append(p)
                 elif "kisan" in t_lower and ("kisan" in q_lower or "setu" in q_lower or "agriculture" in q_lower or "crop" in q_lower):
+                    specific_projects.append(p)
+                elif ("data" in t_lower or "pipeline" in t_lower or "spark" in t_lower) and ("data" in q_lower or "pipeline" in q_lower or "spark" in q_lower or "airflow" in q_lower):
                     specific_projects.append(p)
             
             # If we found specific project mentions, only show those. Otherwise, show all.
@@ -331,6 +333,9 @@ def chat(request: ChatRequest):
                         p_dict["github_url"] = "https://github.com/samithspalan/kisan-setu"
                     if not p_dict.get("live_demo_url"):
                         p_dict["live_demo_url"] = "https://kisan-setu.demo"
+                elif "data" in title_lower or "pipeline" in title_lower or "spark" in title_lower:
+                    if not p_dict.get("github_url"):
+                        p_dict["github_url"] = "https://github.com/samithspalan/data-engineering-pipeline"
                 
                 # Fallback GitHub URL
                 if not p_dict.get("github_url"):

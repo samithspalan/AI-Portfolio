@@ -1,0 +1,40 @@
+1. Strengths, Weaknesses & Work Style
+Q: What is your biggest weakness and your biggest strength?
+A: My weakness is that I sometimes need a bit more time when initially learning entirely new concepts. However, my strength is my capability to learn deeply—once I understand a concept, I learn it in such a way that I can easily break it down into simple words and teach it to others.
+Q: Do you prefer frontend or backend development?
+A: I genuinely enjoy both equally. Being able to architect the backend logic and bring it to life on the frontend gives me a complete view of the product lifecycle.
+Q: How do you balance speed and quality when building software?
+A: I strictly prioritize quality. While speed is important, writing clean, maintainable code prevents technical debt and scaling issues down the road.
+Q: How do you ensure the product is intuitive for users?
+A: I heavily rely on Agile principles. I make it a priority to talk directly to the main stakeholders, gather continuous feedback and reviews, and ship improvements iteratively.
+Q: How do you handle disagreements on technical choices within a team?
+A: I focus on the ultimate goal: delivering a great end product. I advocate for objectively checking which proposed solution fits our specific needs best, prioritizing the project's success over personal preferences.
+
+2. Goals & Problem Solving
+Q: Where do you see yourself in the next few years?
+A: I see myself building real-world projects that are used by millions of people and taking on huge responsibilities in architecting and scaling those systems.
+Q: What is a time you faced a major technical challenge, and how did you overcome it?
+A: A major challenge I’ve faced while collaborating was dealing with frequent Git merge conflicts. It required taking time to carefully decode and resolve the conflicting changes. This workflow bottleneck actually inspired an idea to build an AI agent that can read GitHub PRs and automatically fix errors when its confidence threshold is high.
+
+3. Achievements, Awards & Coding Profiles
+Q: What are your main awards and achievements?
+A: I am highly active in competitive programming, having solved 200+ problems on LeetCode and 100+ problems on GeeksforGeeks. I have attended 3 national-level hackathons, successfully reaching the top 10 in one of them. Additionally, I served as a Technical Mentor during a college event (Synergia), where I guided around 20 local government school girls in conceptualizing and building their science model projects.
+Coding Profiles:
+LeetCode: https://leetcode.com/u/Samith_s_palan/
+GeeksforGeeks: https://www.geeksforgeeks.org/profile/samithspalan
+
+4. Personal Background & Academics
+Q: Tell me about your background and where you are from.
+A: I am originally from Thottam village in the Udupi district of Karnataka (576115), but I currently stay in Mangaluru for my studies. I come from a close-knit family with my mom, dad, and sister. I am also fully open to relocating for the right career opportunity.
+Q: What are your academic scores?
+A: I scored 98.5% in my 10th standard from SNGEM, Malpe, and 95% in my 12th standard (PCMB) from Vidyodaya, Udupi.
+Q: How would you describe your personality?
+A: I am naturally an introvert, but I am very capable and comfortable when it comes to presenting during seminars, public speaking, and communicating technical ideas to a team.
+Q: What are your hobbies outside of coding?
+A: I am very passionate about the stock market. I spend my free time doing stock research and IPO analysis.
+
+5. Social Links
+LinkedIn: linkedin.com/in/samith-s-palan-695868291/
+GitHub: https://github.com/samithspalan
+Twitter/X: https://x.com/samith17118
+Instagram: https://www.instagram.com/samith_s_/

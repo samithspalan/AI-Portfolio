@@ -118,6 +118,13 @@ def generate_resume_pdf(output_path):
     story.append(Paragraph("&bull; Developed a real-time dashboard for farmers to track market crop prices and perform short-term trend analysis, facilitating data-driven decision making for rural agricultural producers.", bullet_style))
     story.append(Paragraph("&bull; Established a direct-to-consumer digital marketplace aimed at eliminating intermediaries, significantly improving the profit transparency and transaction speed for local farmers.", bullet_style))
     story.append(Paragraph("&bull; Built a low-latency communication interface using WebSockets to bridge the gap between farmers and urban customers, ensuring transparent negotiation and real-time transaction updates.", bullet_style))
+    story.append(Spacer(1, 6))
+
+    # Project 4
+    story.append(Paragraph("<b>Data Engineering Pipeline</b> (Apache Spark, Airflow, Delta Lake, Python) - 2026", body_style))
+    story.append(Paragraph("&bull; Architected an end-to-end data pipeline utilizing a Medallion architecture (Bronze, Silver, Gold layers) to systematically ingest and refine large datasets.", bullet_style))
+    story.append(Paragraph("&bull; Orchestrated data workflows utilizing Apache Airflow and leveraged Apache Spark to develop complex data transformations for downstream analytics.", bullet_style))
+    story.append(Paragraph("&bull; Collaborated to integrate an automated email validation service into the pipeline infrastructure to ensure continuous data reliability and real-time error notification.", bullet_style))
     story.append(Spacer(1, 8))
 
     # Achievements
