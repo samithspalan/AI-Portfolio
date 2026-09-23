@@ -83,7 +83,7 @@ def generate_resume_pdf(output_path):
     # Education
     story.append(Paragraph("Education", section_heading))
     story.append(Paragraph("<b>Sahyadri College of Engineering and Management</b> - Mangaluru, India", body_style))
-    story.append(Paragraph("Bachelor of Engineering in Computer Science (2023 - 2027)", body_style))
+    story.append(Paragraph("Bachelor of Engineering in Computer Science (2023 - 2027) | CGPA: 9.6", body_style))
     story.append(Spacer(1, 8))
 
     # Technical Skills

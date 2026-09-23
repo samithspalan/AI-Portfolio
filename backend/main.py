@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import logging
 from pathlib import Path
 
@@ -247,13 +248,11 @@ def get_resume():
 def chat(request: ChatRequest):
     global cached_resume, cached_additional_details
     
-    # Check if extra details TXT needs to be read on-demand
+    # Always ensure additional details TXT is loaded/refreshed
     extra_path = Path("additional_details.txt")
-    if not cached_additional_details and extra_path.exists():
+    if extra_path.exists():
         try:
-            logger.info("On-demand reading of additional details TXT...")
             cached_additional_details = extra_path.read_text(encoding="utf-8")
-            logger.info("SUCCESS: Additional details TXT cached on-demand!")
         except Exception as e:
             logger.error(f"Failed to read additional details TXT on-demand: {e}")
 
@@ -300,38 +299,49 @@ def chat(request: ChatRequest):
         answer = "\n".join(cleaned_lines).strip()
         response_data = {"answer": answer}
         
-        # Check if the query is project-related or if the answer discusses projects
+        # Only display project cards if the user specifically asked about projects
         q_lower = request.question.lower()
-        ans_lower = answer.lower()
-        
-        is_project_query = any(w in q_lower for w in ["project", "build", "develop", "work", "portfolio", "created", "engineered", "made", "github ai", "stealth blocker", "kisan setu", "data engineering", "pipeline", "spark", "airflow"])
-        is_project_in_ans = False
-        if cached_resume and cached_resume.projects:
-            is_project_in_ans = any(p.title.lower() in ans_lower for p in cached_resume.projects)
-            
-        if (is_project_query or is_project_in_ans) and cached_resume and cached_resume.projects:
+
+        # 1. Direct mention of project/projects
+        has_project_word = bool(re.search(r'\bprojects?\b', q_lower))
+
+        # 2. Distinctive project title mentions
+        has_agent_project = bool(re.search(r'\b(github\s*ai\s*agent|autonomous\s*(github\s*)?(ai\s*)?agent)\b', q_lower))
+        has_blocker_project = bool(re.search(r'\b(stealth\s*blocker|youtube\s*blocker|yt\s*blocker|yt\s*stealth)\b', q_lower))
+        has_kisan_project = bool(re.search(r'\bkisan\s*setu\b', q_lower))
+        has_pipeline_project = bool(re.search(r'\bdata\s*engineering\s*pipeline\b', q_lower))
+
+        is_project_query = (
+            has_project_word
+            or has_agent_project
+            or has_blocker_project
+            or has_kisan_project
+            or has_pipeline_project
+        )
+
+        if is_project_query and cached_resume and cached_resume.projects:
             projects_list = []
-            
+
             # Check if they are asking about a specific project
             specific_projects = []
             for p in cached_resume.projects:
                 t_lower = p.title.lower()
-                if "agent" in t_lower and ("agent" in q_lower or "github ai" in q_lower):
+                if "agent" in t_lower and re.search(r'\b(agent|github\s*ai)\b', q_lower):
                     specific_projects.append(p)
-                elif "stealth" in t_lower and ("stealth" in q_lower or "blocker" in q_lower or "youtube" in q_lower or "yt" in q_lower):
+                elif "stealth" in t_lower and re.search(r'\b(stealth|blocker|youtube\s*blocker|yt\s*blocker)\b', q_lower):
                     specific_projects.append(p)
-                elif "kisan" in t_lower and ("kisan" in q_lower or "setu" in q_lower or "agriculture" in q_lower or "crop" in q_lower):
+                elif "kisan" in t_lower and re.search(r'\b(kisan|setu)\b', q_lower):
                     specific_projects.append(p)
-                elif ("data" in t_lower or "pipeline" in t_lower or "spark" in t_lower) and ("data" in q_lower or "pipeline" in q_lower or "spark" in q_lower or "airflow" in q_lower):
+                elif ("data" in t_lower or "pipeline" in t_lower) and re.search(r'\b(pipeline|data\s*engineering)\b', q_lower):
                     specific_projects.append(p)
-            
-            # If we found specific project mentions, only show those. Otherwise, show all.
+
+            # If specific project mentions are found, only show those. Otherwise, show all.
             targets = specific_projects if specific_projects else cached_resume.projects
-            
+
             for p in targets:
                 p_dict = p.model_dump()
                 title_lower = p.title.lower()
-                
+
                 # Set actual project URLs
                 if "agent" in title_lower or "ai-agent" in title_lower:
                     p_dict["github_url"] = "https://github.com/samithspalan/AI-Agent"
@@ -345,13 +355,15 @@ def chat(request: ChatRequest):
                 elif "data" in title_lower or "pipeline" in title_lower or "spark" in title_lower:
                     p_dict["github_url"] = "https://github.com/samithspalan/Data-Engineering-Pipeline"
                     p_dict["live_demo_url"] = None
-                
+
                 # Fallback GitHub URL
                 if not p_dict.get("github_url"):
                     p_dict["github_url"] = "https://github.com/samithspalan"
-                    
+
                 projects_list.append(p_dict)
             response_data["projects"] = projects_list
+        else:
+            response_data["projects"] = []
                 
         return response_data
     except Exception as e:

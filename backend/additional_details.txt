@@ -26,14 +26,38 @@ GeeksforGeeks: https://www.geeksforgeeks.org/profile/samithspalan
 4. Personal Background & Academics
 Q: Tell me about your background and where you are from.
 A: I am originally from Thottam village in the Udupi district of Karnataka (576115), but I currently stay in Mangaluru for my studies. I come from a close-knit family with my mom, dad, and sister. I am also fully open to relocating for the right career opportunity.
-Q: What are your academic scores?
-A: I scored 98.5% in my 10th standard from SNGEM, Malpe, and 95% in my 12th standard (PCMB) from Vidyodaya, Udupi.
+Q: What are your academic scores and CGPA?
+A: I scored 98.5% in my 10th standard from SNGEM, Malpe, and 95% in my 12th standard (PCMB) from Vidyodaya, Udupi. In my Bachelor of Engineering (Computer Science) at Sahyadri College of Engineering and Management, I currently maintain an aggregate CGPA of 9.6.
+Q: What is your college CGPA?
+A: My current CGPA is 9.6 in Computer Science and Engineering at Sahyadri College of Engineering and Management.
+Q: What languages do you speak?
+A: I speak English, Kannada, and Tulu fluently.
 Q: How would you describe your personality?
 A: I am naturally an introvert, but I am very capable and comfortable when it comes to presenting during seminars, public speaking, and communicating technical ideas to a team.
 Q: What are your hobbies outside of coding?
 A: I am very passionate about the stock market. I spend my free time doing stock research and IPO analysis.
 
-5. Contact Channels & Social Links
+5. Placement, Career Opportunities & Availability
+Q: Are you currently open to new job offers or interviews even though you are placed at Incture?
+A: Yes, absolutely. While I have been placed at Incture Technologies as an Associate Developer, I am actively open to considering new job offers, engineering roles, and interviews if the compensation is 10 LPA or above.
+Q: Where are you placed or what is your current job offer?
+A: I am placed at Incture Technologies for the role of Associate Developer.
+Q: When are you available to join, and what is your graduation timeline?
+A: I am ready and available to join for an internship anytime starting immediately. I am currently pursuing my Bachelor of Engineering (Computer Science) and will be graduating in 2027.
+Q: What is your preferred work mode and preferred job location?
+A: I am completely flexible and okay to work anywhere—whether on-site, hybrid, or remote, and I am fully open to relocating to any city or tech hub.
+
+6. Technical Stack, Current Learning & Automation Vision
+Q: What is your primary or favorite tech stack, and why?
+A: My primary and favorite stack is the MERN stack (MongoDB, Express.js, React.js, Node.js). It provides a unified JavaScript environment across the full stack, allowing rapid prototyping, high performance, and seamless end-to-end application development.
+Q: Why are you currently learning Next.js and RAG? What problem are you solving with them?
+A: I am learning Next.js and RAG (Retrieval-Augmented Generation) because I want to build intelligent AI automation systems. RAG allows LLMs to accurately retrieve and ground responses on domain-specific knowledge to automate complex workflows without hallucinations, while Next.js provides the scalable full-stack framework to deliver these tools efficiently.
+Q: What technologies are you currently learning or exploring?
+A: Currently, I am actively learning Next.js and RAG (Retrieval-Augmented Generation) systems to build modern full-stack web applications and intelligent AI architectures.
+Q: What is your current technical focus?
+A: I am currently focusing on expanding my skills in Next.js (full-stack React development) and RAG (Retrieval-Augmented Generation with LLMs) with an emphasis on workflow automation.
+
+7. Contact Channels & Social Links
 You can reach me through any of the following channels:
 
 • Email: samithpalan@gmail.com
@@ -44,3 +68,5 @@ You can reach me through any of the following channels:
 • Instagram: https://www.instagram.com/samith_s_/
 
 Feel free to contact me via the method that’s most convenient for you.
+
+

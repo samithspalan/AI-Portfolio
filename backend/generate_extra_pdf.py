@@ -105,6 +105,18 @@ def generate_extra_details_pdf(output_path):
     story.append(Paragraph("&bull; <b>Java Programming Masterclass</b> - Udemy Certification (2024)", bullet_style))
     story.append(Spacer(1, 8))
 
+    # Placement & Current Focus
+    story.append(Paragraph("Placement, Availability & Technical Focus", section_heading))
+    story.append(Paragraph("&bull; <b>Campus Placement:</b> Placed at <b>Incture Technologies</b> as an <b>Associate Developer</b>.", bullet_style))
+    story.append(Paragraph("&bull; <b>Career Opportunities:</b> Open to considering high-impact software engineering roles and interviews offering <b>10 LPA+</b>.", bullet_style))
+    story.append(Paragraph("&bull; <b>Availability & Graduation:</b> Ready to join for an internship <b>immediately / anytime from now</b>; graduating B.E. (Computer Science) in 2027.", bullet_style))
+    story.append(Paragraph("&bull; <b>Work Mode & Location:</b> Completely flexible to work anywhere (<b>Remote, Hybrid, or On-site</b>) and open to relocation.", bullet_style))
+    story.append(Paragraph("&bull; <b>Primary Tech Stack:</b> <b>MERN Stack</b> (MongoDB, Express.js, React.js, Node.js) for end-to-end full-stack architectures.", bullet_style))
+    story.append(Paragraph("&bull; <b>Current Learning & Automation:</b> Mastering <b>Next.js</b> and <b>RAG (Retrieval-Augmented Generation)</b> to build intelligent AI workflow automation.", bullet_style))
+    story.append(Paragraph("&bull; <b>Languages Spoken:</b> Fluent in <b>English, Kannada, and Tulu</b>.", bullet_style))
+    story.append(Paragraph("&bull; <b>Academic CGPA:</b> Maintaining an aggregate <b>9.6 CGPA</b> in Bachelor of Engineering (Computer Science & Engineering) at Sahyadri College.", bullet_style))
+    story.append(Spacer(1, 8))
+
     # Coding Profiles
     story.append(Paragraph("Competitive Coding Profiles", section_heading))
     story.append(Paragraph("&bull; <b>LeetCode:</b> Solved 150+ problems, focusing on Arrays, Two Pointers, and Dynamic Programming.", bullet_style))
